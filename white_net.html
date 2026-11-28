@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WHITE//NET</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+*{box-sizing:border-box}
+body{
+ margin:0;background:#f6f8f6;color:#101713;
+ font-family:'Space Grotesk',sans-serif;
+ background-image:radial-gradient(#dce5de .8px,transparent .8px);
+ background-size:22px 22px;min-height:100vh;
+}
+header{
+ height:70px;padding:0 7%;display:flex;
+ justify-content:space-between;align-items:center;
+ border-bottom:1px solid #e5eae6;background:#ffffffeb;
+}
+.logo{font-weight:700;letter-spacing:2px;font-size:18px}
+.logo span{color:#18a66a}
+.status{font:11px 'DM Mono';color:#18a66a}
+main{max-width:920px;margin:55px auto;padding:0 20px}
+.eyebrow{font:11px 'DM Mono';color:#18a66a;letter-spacing:2px}
+h1{font-size:clamp(35px,7vw,62px);line-height:1;margin:15px 0}
+h1 span{color:#18a66a}
+.subtitle{color:#758078;line-height:1.7;max-width:570px}
+.panel{
+ background:white;border:1px solid #e5eae6;border-radius:15px;
+ padding:27px;margin-top:30px;box-shadow:0 12px 35px #17291b0a;
+}
+.topline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mono{font-family:'DM Mono'}
+.small{font-size:11px;color:#77827b}
+.progress{height:5px;background:#edf1ed;border-radius:10px;margin:20px 0;overflow:hidden}
+#bar{height:100%;width:25%;background:#18a66a;transition:.3s}
+.levels{display:flex;gap:9px;margin:20px 0}
+.level{
+ flex:1;text-align:center;padding:12px 3px;
+ border:1px solid #e5eae6;border-radius:9px;
+ font:11px 'DM Mono';color:#9ba49d;
+}
+.level.active{border-color:#18a66a;color:#18a66a;background:#effaf4}
+.level.done{background:#eaf7ef;color:#18a66a}
+h2{font-size:23px;margin:8px 0}
+.description{color:#69756d;font-size:14px;line-height:1.7}
+.console{
+ background:#111a15;color:#d9e8dd;border-radius:11px;
+ padding:20px;margin:20px 0;font:13px/1.9 'DM Mono';
+ overflow-wrap:anywhere;
+}
+.green{color:#55d69a}.dim{color:#87968b}
+input{
+ width:100%;padding:15px;border:1px solid #dce4dd;
+ border-radius:8px;font:15px 'DM Mono';outline:none;background:#fbfdfb;
+}
+input:focus{border-color:#18a66a}
+button{
+ border:0;border-radius:8px;padding:14px 19px;
+ font:600 13px 'Space Grotesk';cursor:pointer;transition:.2s;
+}
+.primary{background:#101713;color:white}
+.primary:hover{background:#18a66a}
+.secondary{background:#edf4ef;color:#287b51}
+.actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.actions button{flex:1}
+#feedback{min-height:25px;margin-top:15px;font:12px 'DM Mono';color:#18a66a}
+.hint{color:#758078;font-size:12px;margin-top:12px;line-height:1.6}
+footer{text-align:center;padding:30px;color:#98a29a;font:10px 'DM Mono'}
+.hidden{display:none!important}
+#success{text-align:center;padding:30px 10px}
+.trophy{font-size:55px}
+#success h2{font-size:32px}
+@media(max-width:550px){
+ main{margin:35px auto}.panel{padding:19px}
+ .levels{gap:5px}.level{font-size:9px}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="logo">WHITE<span>//</span>NET</div>
+ <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<main>
+ <div class="eyebrow">WELCOME, OPERATOR_001</div>
+ <h1>THINK.<br><span>DECODE.</span><br>ESCAPE.</h1>
+ <p class="subtitle">
+ A digital puzzle experience. Complete four security challenges
+ to prove that you have what it takes to become a master hacker.
+ </p>
+
+ <section class="panel">
+  <div class="topline">
+   <span class="mono small">TRAINING PROTOCOL / <span id="stageNum">01</span></span>
+   <span class="small" id="progressText">LEVEL 1 OF 4</span>
+  </div>
+
+  <div class="progress"><div id="bar"></div></div>
+
+  <div class="levels">
+   <div class="level active" id="tab0">01 / CODE</div>
+   <div class="level" id="tab1">02 / DECODE</div>
+   <div class="level" id="tab2">03 / PASSWORD</div>
+   <div class="level" id="tab3">04 / ESCAPE</div>
+  </div>
+
+  <div id="challenge">
+   <div class="eyebrow" id="tag">CHALLENGE 01</div>
+   <h2 id="title">Code Breaker</h2>
+   <p class="description" id="desc"></p>
+
+   <div class="console" id="console"></div>
+
+   <input id="answer" autocomplete="off" placeholder="Enter your answer...">
+
+   <div class="actions">
+    <button class="primary" id="submit">SUBMIT ANSWER ↗</button>
+    <button class="secondary" id="hintBtn">HINT ?</button>
+   </div>
+
+   <div id="feedback"></div>
+   <div class="hint" id="hint"></div>
+  </div>
+
+  <div id="success" class="hidden">
+   <div class="trophy">⌨️</div>
+   <div class="eyebrow">ALL SYSTEMS COMPLETED</div>
+   <h2>YOU ARE THE<br><span style="color:#18a66a">MASTER HACKER.</span></h2>
+   <p class="description">
+    Four challenges. Four victories.<br>
+    You have successfully completed WHITE//NET training.
+   </p>
+   <div class="console">
+    <div class="green">ACCESS GRANTED ✓</div>
+    OPERATOR STATUS: MASTER<br>
+    TRAINING RESULT: 100%<br>
+    CONNECTION: SECURE
+   </div>
+   <button class="primary" onclick="restart()">↻ PLAY AGAIN</button>
+  </div>
+ </section>
+</main>
+
+<footer>WHITE//NET © 2026 — A DIGITAL PUZZLE EXPERIENCE</footer>
+
+<script>
+let stage=0,attempts=0,secret="";
+const $=id=>document.getElementById(id);
+
+const puzzles=[
+{
+ tag:"CHALLENGE 01",
+ title:"Code Breaker",
+ desc:"A secret three-digit code is hidden. Find the correct combination. You have six attempts.",
+ console:`<div class="green">WHITE//NET TERMINAL v1.0</div>
+ <div class="dim">Initializing secure connection...</div>
+ <div>SECURITY LOCK: ACTIVE</div>
+ <div class="green">Find the hidden 3-digit code.</div>
+ <div class="dim">All digits are different.</div>`,
+ placeholder:"Enter 3 digits...",
+ hint:"The code contains three different digits. Try different combinations."
+},
+{
+ tag:"CHALLENGE 02",
+ title:"Decode Secret Message",
+ desc:"Someone left a coded message. Every letter has been shifted one step forward in the alphabet. Decode it!",
+ console:`<div class="green">INCOMING ENCRYPTED MESSAGE</div>
+ <div class="dim">Source: UNKNOWN_OPERATOR</div>
+ <div style="font-size:27px;letter-spacing:8px">D B U</div>
+ <div>Each letter was shifted +1.</div>
+ <div class="dim">Example: B becomes A.</div>`,
+ placeholder:"Type the decoded word...",
+ hint:"Move each letter one step BACKWARD. D becomes C."
+},
+{
+ tag:"CHALLENGE 03",
+ title:"Find Hidden Password",
+ desc:"A forgotten password is hidden in this clue. Think carefully before entering your answer.",
+ console:`<div class="green">PASSWORD RECOVERY SYSTEM</div>
+ <div class="dim">Encrypted clue found:</div>
+ <div style="font-size:25px;letter-spacing:5px">B O _ K</div>
+ <div>I have many pages,</div>
+ <div>but I am not a website.</div>
+ <div class="dim">What am I?</div>`,
+ placeholder:"Enter the password...",
+ hint:"You can read me, turn my pages, and find stories inside me."
+},
+{
+ tag:"FINAL CHALLENGE",
+ title:"Escape the Digital Room",
+ desc:"The final door is locked. Solve the riddle to escape the digital room.",
+ console:`<div class="green">FINAL GATE / LOCKED</div>
+ <div class="dim">One last question, operator...</div>
+ <div>I have keys but cannot open locks.</div>
+ <div>I have space but I am not a room.</div>
+ <div>I have an Enter, but no door.</div>
+ <div class="green">What am I?</div>`,
+ placeholder:"Enter your final answer...",
+ hint:"You are probably using one right now to type this answer."
+}
+];
+
+function makeSecret(){
+ let digits="0123456789";
+ secret="";
+ while(secret.length<3){
+  let n=digits[Math.floor(Math.random()*digits.length)];
+  if(!secret.includes(n))secret+=n;
+ }
+}
+
+function render(){
+ let p=puzzles[stage];
+ $("stageNum").textContent=String(stage+1).padStart(2,"0");
+ $("progressText").textContent=`LEVEL ${stage+1} OF 4`;
+ $("bar").style.width=((stage+1)*25)+"%";
+ $("tag").textContent=p.tag;
+ $("title").textContent=p.title;
+ $("desc").textContent=p.desc;
+ $("console").innerHTML=p.console;
+ $("answer").placeholder=p.placeholder;
+ $("answer").value="";
+ $("feedback").textContent="";
+ $("hint").textContent="";
+ $("hintBtn").disabled=false;
+ $("hintBtn").style.opacity="1";
+ attempts=0;
+
+ for(let i=0;i<4;i++){
+  $("tab"+i).className="level"+(i<stage?" done":i===stage?" active":"");
+ }
+ if(stage===0)makeSecret();
+ $("answer").focus();
+}
+
+function showHint(){
+ $("hint").textContent="💡 "+puzzles[stage].hint;
+ $("hintBtn").disabled=true;
+ $("hintBtn").style.opacity=".5";
+}
+
+function submit(){
+ let value=$("answer").value.trim();
+
+ if(!value){
+  $("feedback").textContent="⚠ Please enter an answer first.";
+  return;
+ }
+
+ if(stage===0){
+  if(!/^\d{3}$/.test(value)){
+   $("feedback").textContent="⚠ Enter exactly three digits.";
+   return;
+  }
+  if(new Set(value).size!==3){
+   $("feedback").textContent="⚠ Use three different digits.";
+   return;
+  }
+
+  attempts++;
+  let exact=0,misplaced=0;
+
+  for(let i=0;i<3;i++){
+   if(value[i]===secret[i])exact++;
+   else if(secret.includes(value[i]))misplaced++;
+  }
+
+  if(value===secret){win();return}
+
+  if(attempts>=6){
+   $("feedback").textContent="✕ OUT OF ATTEMPTS. Code: "+secret;
+   $("submit").textContent="TRY AGAIN ↻";
+   $("submit").onclick=()=>{
+    $("submit").onclick=submit;
+    $("submit").textContent="SUBMIT ANSWER ↗";
+    render();
+   };
+   return;
+  }
+
+  $("feedback").textContent=
+   `✕ ${exact} correct position · ${misplaced} correct digit, wrong position · ${6-attempts} tries left`;
+  return;
+ }
+
+ let correct=["","CAT","BOOK","KEYBOARD"][stage];
+
+ if(value.toUpperCase()===correct){
+  win();
+ }else{
+  $("feedback").textContent="✕ Incorrect answer. Think again, operator.";
+ }
+}
+
+function win(){
+ $("feedback").textContent="✓ ACCESS GRANTED. Challenge completed!";
+ $("submit").textContent="NEXT LEVEL →";
+
+ $("submit").onclick=()=>{
+  stage++;
+
+  if(stage>=4){
+   $("challenge").classList.add("hidden");
+   $("success").classList.remove("hidden");
+   $("progressText").textContent="COMPLETED";
+   $("bar").style.width="100%";
+   for(let i=0;i<4;i++)$("tab"+i).className="level done";
+  }else{
+   $("submit").onclick=submit;
+   $("submit").textContent="SUBMIT ANSWER ↗";
+   $("answer").disabled=false;
+   render();
+  }
+ };
+
+ $("answer").disabled=true;
+ $("hintBtn").disabled=true;
+}
+
+function restart(){
+ stage=0;
+ $("challenge").classList.remove("hidden");
+ $("success").classList.add("hidden");
+ $("answer").disabled=false;
+ $("submit").onclick=submit;
+ $("submit").textContent="SUBMIT ANSWER ↗";
+ render();
+}
+
+$("submit").onclick=submit;
+$("hintBtn").onclick=showHint;
+
+$("answer").addEventListener("keydown",e=>{
+ if(e.key==="Enter")submit();
+});
+
+render();
+</script>
+</body>
+</html>
